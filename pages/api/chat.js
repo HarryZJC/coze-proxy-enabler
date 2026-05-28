@@ -3,7 +3,7 @@
 
 const axios = require('axios');
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // 只允许 POST 请求
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -47,4 +47,4 @@ export default async function handler(req, res) {
       details: error.response?.data || error.message 
     });
   }
-}
+};
